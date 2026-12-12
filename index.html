@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Kazol</title>
+<meta name="claude:search" content="A romantic single-page proposal website written as a heartfelt letter. The visitor opens it with a button, scrolls through a short story, a photo gallery, a hope for the future and a typed letter, then answers a gentle final question. It looks like a warm sunset in deep maroon and gold with floating hearts. Also known as a love letter page or proposal microsite.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3d0b19;--deep:#24060f;--ink:#fbeee6;--soft:#e9c9c0;--gold:#f4b860;--pink:#ff8fa8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(32px,6vw,50px);color:var(--gold)}
+.script{font-family:"Dancing Script",cursive;color:var(--pink)}
+section{padding:clamp(64px,12vw,120px) 20px;position:relative}
+.wrap{max-width:1100px;margin:0 auto}
+p{max-width:62ch}
+button{font:600 17px Mulish,sans-serif;min-height:50px;padding:12px 28px;border-radius:999px;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s}.reveal.in{opacity:1;transform:none}
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="hearts"></canvas>
+<style>
+#mus{position:fixed;right:16px;bottom:16px;z-index:10;width:54px;height:54px;padding:0;border-radius:50%;background:var(--gold);color:var(--deep);font-size:22px;box-shadow:0 8px 24px #0006;display:none}
+#mus.off{background:#ffffff30;color:var(--ink)}
+</style>
+<button id="mus" aria-label="Music on or off">♪</button>
+
+
+<style>
+#welcome{min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px 20px;background:radial-gradient(120% 80% at 50% 110%,#f59e5b 0%,#c2405a 32%,#5a1226 62%,var(--deep) 100%);overflow:hidden}
+#welcome .ph{width:min(62vw,300px);aspect-ratio:3/4;margin:0 auto 26px;border-radius:200px 200px 24px 24px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 20px 60px #0008}
+#welcome img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+#welcome h1{font-size:clamp(46px,11vw,96px);margin:.05em 0 .15em}
+#welcome .lead{font-size:clamp(18px,3vw,22px);color:var(--soft);margin:0 auto 30px}
+#open{background:var(--gold);color:var(--deep);box-shadow:0 0 0 0 #f4b86099;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 18px #f4b86000}100%{box-shadow:0 0 0 0 #f4b86000}}
+#rest{display:none}
+</style>
+<header id="welcome">
+  <div>
+    <div class="ph"><img src="img/p2.jpg" alt="Kazol smiling at sunset"></div>
+    <div class="script" style="font-size:28px">Dear</div>
+    <h1>Kazol Dangi</h1>
+    <p class="lead">I've been wanting to tell you something for a while now.</p>
+    <button id="open">Open my heart ❤</button>
+  </div>
+</header>
+
+<div id="rest">
+
+<style>
+#story .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,5vw,64px);align-items:center}
+#story img{width:100%;border-radius:20px;aspect-ratio:4/5;object-fit:cover;box-shadow:0 18px 50px #0007}
+.msgs{display:grid;gap:10px;margin-top:24px}
+.bub{background:#ffffff14;border:1px solid #ffffff22;padding:10px 16px;border-radius:18px 18px 18px 4px;width:fit-content;max-width:90%}
+.bub.me{justify-self:end;background:var(--pink);color:var(--deep);border-radius:18px 18px 4px 18px}
+</style>
+<section id="story">
+  <div class="wrap grid">
+    <div class="reveal">
+      <h2>A little story</h2>
+      <p>It all started with a small hi on Messenger. Honestly I never thought it would become the chat I keep waiting for every single day.</p>
+      <p>Talking to you just feels easy. The way you talk, the way you laugh, the way you are. I don't even know exactly when it happened but in these few weeks I started falling for you.</p>
+      <div class="msgs">
+        <div class="bub">Hi 🙂</div>
+        <div class="bub me">Hello! How are you?</div>
+        <div class="bub">and the rest you already know 😄</div>
+      </div>
+    </div>
+    <img class="reveal" src="img/p5.jpg" alt="Kazol in a green cardigan at sunset">
+  </div>
+</section>
+
+<style>
+#want{background:var(--gold);color:var(--deep)}
+#want h2{color:var(--deep)}
+#want .vals{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+#want .vals span{background:var(--deep);color:var(--gold);padding:10px 20px;border-radius:999px;font-weight:600}
+</style>
+<section id="want">
+  <div class="wrap reveal">
+    <h2>What I really want</h2>
+    <p style="font-size:19px">I'm not looking for a timepass relationship. I'm done with that. The next girl in my life, I want her to be my wife. Someone to make a home with, a family with, and grow old with.</p>
+    <p style="font-size:19px">And every time I think about that girl, it's your face that comes in my mind.</p>
+    <div class="vals"><span>Honesty</span><span>Loyalty</span><span>Respect</span><span>Commitment</span><span>Patience</span></div>
+  </div>
+</section>
+
+<style>
+#gal{background:var(--deep)}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 min(78vw,340px);margin:0;scroll-snap-align:center}
+.track img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block}
+.track figcaption{text-align:center;color:var(--soft);margin-top:10px;font-size:15px}
+.nav{display:flex;gap:12px;justify-content:center;margin-top:8px}
+.nav button{background:#ffffff18;color:var(--ink);padding:0;width:50px}
+</style>
+<section id="gal">
+  <div class="wrap">
+    <h2 class="reveal">Your smile, my weakness</h2>
+    <div class="track" id="track"></div>
+    <div class="nav"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div>
+  </div>
+</section>
+
+<style>
+#dream{background:linear-gradient(180deg,var(--deep),#6b1a2e 60%,#c2405a)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:30px}
+.step{background:#00000030;border:1px solid #f4b86055;border-radius:20px;padding:24px}
+.step b{display:block;font-family:Marcellus,serif;font-size:24px;color:var(--gold);font-weight:400;margin-bottom:6px}
+</style>
+<section id="dream">
+  <div class="wrap">
+    <h2 class="reveal">My dream of tomorrow</h2>
+    <p class="reveal">I don't know your dreams yet, and I really want to know them. But if you ever choose me, this is what I want for us:</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<style>
+#letter{background:#f8ece4;color:#3a1520}
+#letter h2{color:#8a1d38}
+.paper{max-width:720px;margin:0 auto;background:#fffaf5;padding:clamp(26px,6vw,56px);border-radius:6px;box-shadow:0 20px 60px #3d0b1933;border-top:6px solid #8a1d38}
+#typed{white-space:pre-wrap;font-size:18px;line-height:1.8;min-height:20em}
+#typed::after{content:"|";color:#8a1d38;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sign{font-family:"Dancing Script",cursive;font-size:32px;color:#8a1d38;text-align:right;opacity:0;transition:opacity 1s}
+</style>
+<section id="letter">
+  <div class="paper">
+    <h2>Something I want to say</h2>
+    <div id="typed"></div>
+    <div class="sign" id="sign">Yours, Subash</div>
+  </div>
+</section>
+
+<style>
+#ask{min-height:100svh;display:grid;place-items:center;text-align:center;background:radial-gradient(100% 70% at 50% 100%,#f59e5b,#c2405a 40%,var(--bg) 85%)}
+#ask .ph{width:min(56vw,240px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:0 auto 26px;border:3px solid var(--gold)}
+#ask .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#ask h2{color:var(--ink);font-size:clamp(30px,6vw,48px);max-width:18ch;margin-inline:auto}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+#yes{background:var(--gold);color:var(--deep)}
+#time{background:transparent;color:var(--ink);border:2px solid #ffffff88}
+#answer{display:none;max-width:34ch;margin:26px auto 0;font-size:19px}
+</style>
+<section id="ask">
+  <div>
+    <div class="ph"><img src="img/p1.jpg" alt="Kazol in a maroon dupatta"></div>
+    <div class="script" style="font-size:30px">Kazol,</div>
+    <h2>Would you give us a chance to build something meaningful together?</h2>
+    <div class="btns" id="btns"><button id="yes">Yes ❤</button><button id="time">I'd like some time</button></div>
+    <p id="answer"></p>
+  </div>
+</section>
+
+</div>
+
+<script>
+{
+const photos=[["p2.jpg","Sunsets look better with you"],["p4.jpg","This face 😄"],["p3.jpg","Flowers are jealous"],["p5.jpg","My favourite one"],["p1.jpg","Kurta looks so good on you"]];
+const track=document.getElementById('track');
+track.innerHTML=photos.map(([f,c])=>`<figure><img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const go=d=>{const w=track.querySelector('figure').offsetWidth+16;track.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+
+const dreams=[["Friendship first","Knowing each other properly. The silly stuff and the serious stuff."],["Trust","You never having to doubt me. Not even once."],["Our families","Meeting your family with respect and doing everything the right way."],["A home","Our own little home where we choose each other every day."]];
+document.getElementById('steps').innerHTML=dreams.map(([t,d])=>`<div class="step reveal"><b>${t}</b>${d}</div>`).join('');
+
+const letter=`Kazol,
+
+I know we have been talking only for a few weeks. Maybe it sounds too fast, I know. But I can't hide what I feel, so I thought I'll just say it honestly.
+
+I'm not looking for a girlfriend just for time pass. I want a wife. Someone I can share my whole life with. And whenever I think about that, I only think about you.
+
+I'm not asking you to decide anything today. Take your time. Know me properly, my good side, my bad side, everything. I will wait, really.
+
+I just want one chance, that's all.`;
+const typed=document.getElementById('typed'),sign=document.getElementById('sign');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let started=false;
+function type(){if(started)return;started=true;if(reduce){typed.textContent=letter;sign.style.opacity=1;return}let i=0;const t=setInterval(()=>{typed.textContent=letter.slice(0,++i);if(i>=letter.length){clearInterval(t);sign.style.opacity=1}},28)}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='letter')type()}}),{threshold:.2});
+
+const canvas=document.getElementById('hearts'),ctx=canvas.getContext('2d');let hs=[];
+const size=()=>{canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio};size();addEventListener('resize',size);
+function heart(x,y,s,a,c){ctx.save();ctx.globalAlpha=a;ctx.fillStyle=c;ctx.translate(x,y);ctx.scale(s,s);ctx.beginPath();ctx.moveTo(0,3);ctx.bezierCurveTo(-6,-2,-3,-8,0,-4);ctx.bezierCurveTo(3,-8,6,-2,0,3);ctx.fill();ctx.restore()}
+function burst(n,y){for(let k=0;k<n;k++)hs.push({x:Math.random()*canvas.width,y:y??canvas.height+20,v:1+Math.random()*2.5,s:(1.5+Math.random()*2.5)*devicePixelRatio,a:.5+Math.random()*.5,c:Math.random()<.5?'#ff8fa8':'#f4b860',w:Math.random()*6})}
+function loop(){ctx.clearRect(0,0,canvas.width,canvas.height);if(Math.random()<.04)burst(1);hs=hs.filter(h=>h.y>-40);for(const h of hs){h.y-=h.v*devicePixelRatio;h.w+=.02;heart(h.x+Math.sin(h.w)*12,h.y,h.s,h.a,h.c)}requestAnimationFrame(loop)}
+if(!reduce)loop();
+
+
+let AC,master,timer,on=false,step=0;
+const chords=[[60,64,67,72],[55,59,62,67],[57,60,64,69],[53,57,60,65]];
+const mel=[72,null,76,79,77,null,76,74,71,null,74,79,77,76,74,null,72,null,76,81,79,null,77,76,77,null,76,74,72,null,null,null];
+const hz=n=>440*2**((n-69)/12);
+function note(n,t,d,v,type){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=hz(n);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+function setup(){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;
+const rev=AC.createConvolver(),len=AC.sampleRate*2.5,buf=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len)**3}rev.buffer=buf;const wet=AC.createGain();wet.gain.value=.45;master.connect(AC.destination);master.connect(rev);rev.connect(wet);wet.connect(AC.destination)}
+function tick(){const beat=.42,t=AC.currentTime+.05;const ch=chords[Math.floor(step/8)%4];
+note(ch[step%4]-12,t,1.6,.12,'triangle');if(step%8===0)note(ch[0]-24,t,3.2,.14,'sine');
+const m=mel[step%32];if(m)note(m,t,1.4,.09,'sine'),note(m+12,t,.6,.02,'sine');step++}
+function play(){if(!AC)setup();AC.resume();if(!timer){tick();timer=setInterval(tick,420)}on=true;mus.classList.remove('off')}
+function stop(){clearInterval(timer);timer=null;on=false;mus.classList.add('off')}
+const mus=document.getElementById('mus');
+mus.onclick=()=>{try{on?stop():play()}catch(e){}};
+document.getElementById('open').onclick=()=>{try{play()}catch(e){}mus.style.display='block';document.getElementById('rest').style.display='block';document.querySelectorAll('.reveal,#letter').forEach(el=>io.observe(el));if(!reduce)burst(40);document.getElementById('story').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+
+const ans=document.getElementById('answer'),btns=document.getElementById('btns');
+document.getElementById('yes').onclick=()=>{btns.style.display='none';ans.style.display='block';ans.textContent="Kazol you just made my whole day, actually my whole life 🥹 Thank you for giving me this chance. I promise I won't make you regret it ❤";if(!reduce)for(let k=0;k<6;k++)setTimeout(()=>burst(30),k*300)};
+document.getElementById('time').onclick=()=>{btns.style.display='none';ans.style.display='block';ans.textContent="That's totally okay. Take as much time as you want, no pressure at all. I'm not going anywhere 🙂"};
+}
+</script>
+</body>
+</html>
