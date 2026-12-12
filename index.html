@@ -214,11 +214,13 @@ function play(){if(!AC)setup();AC.resume();if(!timer){tick();timer=setInterval(t
 function stop(){clearInterval(timer);timer=null;on=false;mus.classList.add('off')}
 const mus=document.getElementById('mus');
 mus.onclick=()=>{try{on?stop():play()}catch(e){}};
-document.getElementById('open').onclick=()=>{try{play()}catch(e){}mus.style.display='block';document.getElementById('rest').style.display='block';document.querySelectorAll('.reveal,#letter').forEach(el=>io.observe(el));if(!reduce)burst(40);document.getElementById('story').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+
+const notify=(what)=>{try{fetch('https://formsubmit.co/ajax/subashpoudel020@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Kazol: '+what,_template:'box',_captcha:'false',What_happened:what,Time:new Date().toLocaleString('en-GB',{timeZone:'Asia/Kathmandu'})+' (Nepal time)'})}).catch(()=>{})}catch(e){}};
+document.getElementById('open').onclick=()=>{notify('She opened your website');try{play()}catch(e){}mus.style.display='block';document.getElementById('rest').style.display='block';document.querySelectorAll('.reveal,#letter').forEach(el=>io.observe(el));if(!reduce)burst(40);document.getElementById('story').scrollIntoView({behavior:reduce?'auto':'smooth'})};
 
 const ans=document.getElementById('answer'),btns=document.getElementById('btns');
-document.getElementById('yes').onclick=()=>{btns.style.display='none';ans.style.display='block';ans.textContent="Kazol you just made my whole day, actually my whole life 🥹 Thank you for giving me this chance. I promise I won't make you regret it ❤";if(!reduce)for(let k=0;k<6;k++)setTimeout(()=>burst(30),k*300)};
-document.getElementById('time').onclick=()=>{btns.style.display='none';ans.style.display='block';ans.textContent="That's totally okay. Take as much time as you want, no pressure at all. I'm not going anywhere 🙂"};
+document.getElementById('yes').onclick=()=>{notify('She said YES ❤');btns.style.display='none';ans.style.display='block';ans.textContent="Kazol you just made my whole day, actually my whole life 🥹 Thank you for giving me this chance. I promise I won't make you regret it ❤";if(!reduce)for(let k=0;k<6;k++)setTimeout(()=>burst(30),k*300)};
+document.getElementById('time').onclick=()=>{notify('She wants some time');btns.style.display='none';ans.style.display='block';ans.textContent="That's totally okay. Take as much time as you want, no pressure at all. I'm not going anywhere 🙂"};
 }
 </script>
 </body>
