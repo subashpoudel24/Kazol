@@ -215,7 +215,7 @@ function stop(){clearInterval(timer);timer=null;on=false;mus.classList.add('off'
 const mus=document.getElementById('mus');
 mus.onclick=()=>{try{on?stop():play()}catch(e){}};
 
-const notify=(what)=>{try{fetch('https://formsubmit.co/ajax/subashpoudel020@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Kazol: '+what,_template:'box',_captcha:'false',What_happened:what,Time:new Date().toLocaleString('en-GB',{timeZone:'Asia/Kathmandu'})+' (Nepal time)'})}).catch(()=>{})}catch(e){}};
+const notify=(what)=>{try{fetch('https://api.web3forms.com/submit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'2f067d22-af39-4b65-9ead-cb9fb1c810aa',subject:'Kazol: '+what,from_name:'Kazol website',message:what+' at '+new Date().toLocaleString('en-GB',{timeZone:'Asia/Kathmandu'})+' (Nepal time)'})}).catch(()=>{})}catch(e){}};
 document.getElementById('open').onclick=()=>{notify('She opened your website');try{play()}catch(e){}mus.style.display='block';document.getElementById('rest').style.display='block';document.querySelectorAll('.reveal,#letter').forEach(el=>io.observe(el));if(!reduce)burst(40);document.getElementById('story').scrollIntoView({behavior:reduce?'auto':'smooth'})};
 
 const ans=document.getElementById('answer'),btns=document.getElementById('btns');
