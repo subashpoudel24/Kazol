@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>For Kazol</title>
+<title>For Purnima</title>
 <meta name="claude:search" content="A romantic single-page proposal website written as a heartfelt letter. The visitor opens it with a button, scrolls through a short story, a photo gallery, a hope for the future and a typed letter, then answers a gentle final question. It looks like a warm sunset in deep maroon and gold with floating hearts. Also known as a love letter page or proposal microsite.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <style>
 #welcome{min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px 20px;background:radial-gradient(120% 80% at 50% 110%,#f59e5b 0%,#c2405a 32%,#5a1226 62%,var(--deep) 100%);overflow:hidden}
 #welcome .ph{width:min(62vw,300px);aspect-ratio:3/4;margin:0 auto 26px;border-radius:200px 200px 24px 24px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 20px 60px #0008}
-#welcome img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+#welcome img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 #welcome h1{font-size:clamp(46px,11vw,96px);margin:.05em 0 .15em}
 #welcome .lead{font-size:clamp(18px,3vw,22px);color:var(--soft);margin:0 auto 30px}
 #open{background:var(--gold);color:var(--deep);box-shadow:0 0 0 0 #f4b86099;animation:pulse 2s infinite}
@@ -46,9 +46,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style>
 <header id="welcome">
   <div>
-    <div class="ph"><img src="img/p2.jpg" alt="Kazol smiling at sunset"></div>
+    <div class="ph"><img src="img/n3.jpg" alt="Purnima smiling on a garden path"></div>
     <div class="script" style="font-size:28px">Dear</div>
-    <h1>Kazol Dangi</h1>
+    <h1>Purnima</h1>
     <p class="lead">I've been wanting to tell you something for a while now.</p>
     <button id="open">Open my heart ❤</button>
   </div>
@@ -67,15 +67,15 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <div class="wrap grid">
     <div class="reveal">
       <h2>A little story</h2>
-      <p>It all started with a small hi on Messenger. Honestly I never thought it would become the chat I keep waiting for every single day.</p>
+      <p>It all started with a small snap. Honestly I never thought it would become the chat I keep waiting for every single day.</p>
       <p>Talking to you just feels easy. The way you talk, the way you laugh, the way you are. I don't even know exactly when it happened but in these few weeks I started falling for you.</p>
       <div class="msgs">
-        <div class="bub">Hi 🙂</div>
+        <div class="bub">👋 sent a snap</div>
         <div class="bub me">Hello! How are you?</div>
         <div class="bub">and the rest you already know 😄</div>
       </div>
     </div>
-    <img class="reveal" src="img/p5.jpg" alt="Kazol in a green cardigan at sunset">
+    <img class="reveal" src="img/n7.jpg" alt="Purnima smiling in a pink top">
   </div>
 </section>
 
@@ -155,8 +155,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style>
 <section id="ask">
   <div>
-    <div class="ph"><img src="img/p1.jpg" alt="Kazol in a maroon dupatta"></div>
-    <div class="script" style="font-size:30px">Kazol,</div>
+    <div class="ph"><img src="img/n4.jpg" alt="Purnima in a pink saree"></div>
+    <div class="script" style="font-size:30px">Purnima,</div>
     <h2>Would you give us a chance to build something meaningful together?</h2>
     <div class="btns" id="btns"><button id="yes">Yes ❤</button><button id="time">I'd like some time</button></div>
     <p id="answer"></p>
@@ -167,7 +167,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 <script>
 {
-const photos=[["p2.jpg","Sunsets look better with you"],["p4.jpg","This face 😄"],["p3.jpg","Flowers are jealous"],["p5.jpg","My favourite one"],["p1.jpg","Kurta looks so good on you"]];
+const photos=[["n4.jpg","Pink saree, and I forgot how to breathe"],["n2.jpg","That smile though"],["n1.jpg","Red looks so good on you"],["n5.jpg","Garden queen"],["n6.jpg","Black saree, simply wow"],["n7.jpg","My favourite smile"],["n3.jpg","Walk this path with me?"]];
 const track=document.getElementById('track');
 track.innerHTML=photos.map(([f,c])=>`<figure><img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
 const go=d=>{const w=track.querySelector('figure').offsetWidth+16;track.scrollBy({left:d*w,behavior:'smooth'})};
@@ -176,7 +176,7 @@ document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next
 const dreams=[["Friendship first","Knowing each other properly. The silly stuff and the serious stuff."],["Trust","You never having to doubt me. Not even once."],["Our families","Meeting your family with respect and doing everything the right way."],["A home","Our own little home where we choose each other every day."]];
 document.getElementById('steps').innerHTML=dreams.map(([t,d])=>`<div class="step reveal"><b>${t}</b>${d}</div>`).join('');
 
-const letter=`Kazol,
+const letter=`Purnima,
 
 I know we have been talking only for a few weeks. Maybe it sounds too fast, I know. But I can't hide what I feel, so I thought I'll just say it honestly.
 
@@ -215,11 +215,11 @@ function stop(){clearInterval(timer);timer=null;on=false;mus.classList.add('off'
 const mus=document.getElementById('mus');
 mus.onclick=()=>{try{on?stop():play()}catch(e){}};
 
-const notify=(what)=>{try{fetch('https://api.web3forms.com/submit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'2f067d22-af39-4b65-9ead-cb9fb1c810aa',subject:'Kazol: '+what,from_name:'Kazol website',message:what+' at '+new Date().toLocaleString('en-GB',{timeZone:'Asia/Kathmandu'})+' (Nepal time)'})}).catch(()=>{})}catch(e){}};
+const notify=(what)=>{try{fetch('https://api.web3forms.com/submit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'2f067d22-af39-4b65-9ead-cb9fb1c810aa',subject:'Purnima: '+what,from_name:'Purnima website',message:what+' at '+new Date().toLocaleString('en-GB',{timeZone:'Asia/Kathmandu'})+' (Nepal time)'})}).catch(()=>{})}catch(e){}};
 document.getElementById('open').onclick=()=>{notify('She opened your website');try{play()}catch(e){}mus.style.display='block';document.getElementById('rest').style.display='block';document.querySelectorAll('.reveal,#letter').forEach(el=>io.observe(el));if(!reduce)burst(40);document.getElementById('story').scrollIntoView({behavior:reduce?'auto':'smooth'})};
 
 const ans=document.getElementById('answer'),btns=document.getElementById('btns');
-document.getElementById('yes').onclick=()=>{notify('She said YES ❤');btns.style.display='none';ans.style.display='block';ans.textContent="Kazol you just made my whole day, actually my whole life 🥹 Thank you for giving me this chance. I promise I won't make you regret it ❤";if(!reduce)for(let k=0;k<6;k++)setTimeout(()=>burst(30),k*300)};
+document.getElementById('yes').onclick=()=>{notify('She said YES ❤');btns.style.display='none';ans.style.display='block';ans.textContent="Purnima you just made my whole day, actually my whole life 🥹 Thank you for giving me this chance. I promise I won't make you regret it ❤";if(!reduce)for(let k=0;k<6;k++)setTimeout(()=>burst(30),k*300)};
 document.getElementById('time').onclick=()=>{notify('She wants some time');btns.style.display='none';ans.style.display='block';ans.textContent="That's totally okay. Take as much time as you want, no pressure at all. I'm not going anywhere 🙂"};
 }
 </script>
